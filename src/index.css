@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+  --canvas: #f5f6f8;
+  --surface: #ffffff;
+  --surface-subtle: #f8f9fb;
+  --surface-recessed: #eceff4;
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-strong: rgba(15, 23, 42, 0.12);
+  --accent-primary: #0d7a72;
+  --accent-hover: #0a635d;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(13, 122, 114, 0.09);
+  --accent-border: rgba(13, 122, 114, 0.22);
+  --accent-text: #0d7a72;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html.dark {
+  color-scheme: dark;
+  --canvas: #090b10;
+  --surface: #12151e;
+  --surface-subtle: #161a25;
+  --surface-recessed: rgba(255, 255, 255, 0.045);
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.13);
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html {
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+  background-color: var(--canvas);
+  color: #0f172a;
+  touch-action: manipulation;
+}
+
+html.dark body {
+  background-color: var(--canvas);
+  color: #f1f5f9;
+  letter-spacing: -0.004em;
+}
+
+.font-mono,
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Paper & Milled Graphite Surfaces (Apple Wallet / Mercury Craft) */
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.035),
+    0 8px 24px -14px rgba(15, 23, 42, 0.09);
+}
+
+html.dark .surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 14px 32px -18px rgba(0, 0, 0, 0.65);
+}
+
+.surface-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 14px 34px -18px rgba(15, 23, 42, 0.12);
+}
+
+html.dark .surface-hero {
+  background: linear-gradient(180deg, #151924 0%, #11141d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -22px rgba(0, 0, 0, 0.78);
+}
+
+.surface-recessed {
+  background-color: var(--surface-recessed);
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+html.dark .surface-recessed {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Focused Jewel-Tone Primary Action Utilities */
+.accent-bg {
+  background-color: var(--accent-primary);
+  color: var(--accent-contrast);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 2px rgba(13, 122, 114, 0.24),
+    0 6px 16px -8px rgba(13, 122, 114, 0.42);
+}
+.accent-bg:hover {
+  background-color: var(--accent-hover);
+}
+
+html.dark .accent-bg {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 20px -10px rgba(45, 212, 191, 0.4);
+}
+
+.accent-soft-bg {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent-border);
+}
+
+.accent-text {
+  color: var(--accent-text);
+}
+
+.accent-border {
+  border-color: var(--accent-border);
+}
+
+/* Tactile Secondary Button Surface */
+.btn-secondary {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.btn-secondary:hover {
+  background-color: #f8f9fb;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+html.dark .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+html.dark .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Subtle Segmented Control Active Thumb */
+.segment-active {
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.08),
+    0 2px 6px -2px rgba(15, 23, 42, 0.06);
+}
+
+html.dark .segment-active {
+  background-color: #1f2433;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Selection & Touch Behaviors */
+::selection {
+  background-color: var(--accent-soft);
+  color: inherit;
+}
+
+button, a, [role="button"] {
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* Smooth compositor-only tactile press */
+.tactile-press {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, border-color 0.15s ease;
+}
+.tactile-press:active {
+  transform: scale(0.985);
+}
+
+/* Hide scrollbars on horizontally scrollable filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hide scrollbars across all scrollable elements on mobile displays */
+@media (max-width: 767px) {
+  html,
+  body,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}

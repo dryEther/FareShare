@@ -1,0 +1,6 @@
+{
+  "name": "FareShare",
+  "description": "Advanced offline-first bill splitting and expense management with multimodal AI image extraction for receipts, group chats, and ledgers, real-time sync, and E2EE security.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
